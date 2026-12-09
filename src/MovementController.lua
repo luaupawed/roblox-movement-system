@@ -105,6 +105,10 @@ function MovementController:_bindInput()
 			return
 		elseif input.KeyCode == keys.Crouch then
 			self._crouchHeld = true
+			-- in the air the same key is the FallRoll roll key, so it shouldn't toggle a crouch
+			if self.Humanoid:GetState() == Enum.HumanoidStateType.Freefall then
+				return
+			end
 			if self.State == "Sprint" and self:_canSlide() then
 				self:_startSlide()
 			elseif self.Config.Crouch.Mode == "Toggle" then
