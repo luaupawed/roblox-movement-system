@@ -4,7 +4,7 @@ return {
 	WalkSpeed = 16,
 	SprintSpeed = 24,
 	CrouchSpeed = 8,
-	AimSpeed = 10, -- cap while aiming down sights
+	AimSpeed = 10, -- speed cap while aiming (your aim code calls movement:SetAiming(true))
 
 	Keys = {
 		Sprint = Enum.KeyCode.LeftShift,
@@ -79,14 +79,14 @@ return {
 	---------------------------------------------------------------- FallRoll
 	FallRoll = {
 		Enabled = true,
-		RollSpeed = 55, -- falling faster than this (studs/s) = roll
-		RollNeedsKey = false, -- true: press RollKey within RollWindow before landing to roll
+		RollSpeed = 55, -- falling faster than this (studs/s) can roll
+		RollNeedsKey = true, -- press RollKey within RollWindow before landing to roll (false: big falls always roll and HardSpeed never happens)
 		RollKey = Enum.KeyCode.C,
 		RollWindow = 0.4,
 		RollPush = 22, -- forward speed during the roll
 		RollTime = 0.35,
 		RollForce = 25000,
-		HardSpeed = 75, -- falling faster than this without a roll = hard landing
+		HardSpeed = 75, -- falling faster than this without rolling = hard landing
 		HardSlowMultiplier = 0.5, -- walk speed while recovering
 		HardSlowTime = 1.0,
 		Animations = { Roll = 0, HardLanding = 0 },
