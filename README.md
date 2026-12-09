@@ -1,14 +1,7 @@
-# roblox-movement-system
+# roblox-movement-system (VERY EARLY WIP)
 
 A movement system for Roblox, written in Luau: sprint with stamina, crouch, slide, aim slowdown, plus procedural **foot IK**, **edge balance**, **vaulting** and **fall rolls**. Everything is config-driven, and every animation is ID-based: paste your animation IDs into slots and the code plays them by name.
 
-Part of a set of three standalone systems:
-
-| Repo | What it is |
-|---|---|
-| [roblox-gun-framework](https://github.com/luaupawed/roblox-gun-framework) | Guns: hitscan, reloads, aiming, server hit checks |
-| **roblox-movement-system** | Movement (this repo) |
-| [roblox-melee-system](https://github.com/luaupawed/roblox-melee-system) | Punch combos, blocking, server hit checks, test dummies |
 
 ## Modules
 
