@@ -1,13 +1,12 @@
 --!strict
 --[[
 	AnimationSlots
-	Paste animation IDs into slots (item -> view -> action) and play them by name.
+	Paste animation IDs into slots (group -> set -> action) and play them by name.
 
 	Config shape:
 	{
-		Pistol = {
-			FirstPerson = { Idle = 0, Fire = 0, Reload = 0 }, -- paste your IDs here
-			ThirdPerson = { Idle = 0, Fire = 0, Reload = 0 },
+		Movement = {
+			Default = { Sprint = 0, Crouch = 0, Slide = 0 }, -- paste your IDs here
 		},
 	}
 
