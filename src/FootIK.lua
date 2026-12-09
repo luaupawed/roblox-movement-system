@@ -4,7 +4,7 @@
 	rests on the ground under it, and the body sinks a little so the lower foot can reach too.
 
 	How it works, every frame (after animations are applied):
-	  1. Raycast down under the root and under each leg to find the ground heights.
+	  1. Raycast down under each leg to find the ground heights, and read the floor the body stands on.
 	  2. Sink the body (Humanoid.HipHeight) so the LOWER foot touches its ground.
 	  3. Lift the other leg at the hip (Motor6D.Transform) by the height difference.
 	  4. Fade everything out while moving fast or in the air, and smooth it so it never pops.
@@ -21,6 +21,7 @@ local FootIK = {}
 FootIK.__index = FootIK
 
 local LEG_LENGTH = 2 -- R6 leg height
+local ROOT_ABOVE_FEET = 3 -- R6: root centre sits 3 studs above the floor at HipHeight 0
 local GROUNDED = {
 	[Enum.HumanoidStateType.Running] = true,
 	[Enum.HumanoidStateType.RunningNoPhysics] = true,
@@ -117,10 +118,12 @@ function FootIK:_step(dt: number)
 
 	if weight > 0 then
 		local reach = root.Size.Y / 2 + LEG_LENGTH + cfg.MaxSink + 1
-		local centre = self:_groundY(root.Position, reach)
+		-- the floor the humanoid is really standing on (a ray under the root can land on the
+		-- wrong side of a step edge and leave both feet floating)
+		local centre = root.Position.Y - ROOT_ABOVE_FEET - self.Humanoid.HipHeight
 		local left = self:_groundY(self._legs.Left.Part.Position, reach)
 		local right = self:_groundY(self._legs.Right.Part.Position, reach)
-		if centre and left and right then
+		if left and right then
 			local lowest = math.min(left, right)
 			targetSink = math.clamp(centre - lowest, 0, cfg.MaxSink)
 			-- where a foot would stand with this sink, and how far each ground is above that
