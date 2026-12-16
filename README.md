@@ -1,6 +1,6 @@
 # roblox-movement-system (WIP)
 
-I am developing it because I don't like how most frameworks are either behind a paywall or private. I feel like it should be accessible to everyone.
+Heres an open source framework bc i don't like how most frameworks are  behind a paywall. they are easy to make and people charge crazy for it..
 
 - Use it if you want an open source framework for free, and you wanna develop but don't have the money for it
 - A customizable base to start off with
