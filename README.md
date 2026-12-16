@@ -1,4 +1,10 @@
-# roblox-movement-system (VERY EARLY WIP)
+# roblox-movement-system (WIP)
+
+I am developing it because I don't like how most frameworks are either behind a paywall or private. I feel like it should be accessible to everyone.
+
+- Use it if you want an open source framework for free, and you wanna develop but don't have the money for it
+- A customizable base to start off with
+- If you're curious to see how IK works inside Roblox
 
 A movement system for Roblox, written in Luau: sprint with stamina, crouch, slide, aim slowdown, plus procedural **foot IK**, **edge balance**, **vaulting** and **fall rolls**. Everything is config-driven, and every animation is ID-based: paste your animation IDs into slots and the code plays them by name.
 
